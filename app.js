@@ -815,7 +815,7 @@
   function toggleSidebar() {
     const shell = document.getElementById("appShell");
     if (!shell) return;
-    if (window.innerWidth <= 860) {
+    if (window.innerWidth <= 980) {
       shell.classList.toggle("mobile-sidebar-open");
     } else {
       shell.classList.toggle("sidebar-collapsed");
@@ -864,8 +864,20 @@
   /* ---- Event Binding ---- */
   function bindEvents() {
     document.getElementById("sidebarToggleBtn")?.addEventListener("click", toggleSidebar);
+    document.getElementById("sidebarCloseBtn")?.addEventListener("click", closeMobileSidebar);
     document.getElementById("sidebarBackdrop")?.addEventListener("click", closeMobileSidebar);
     document.getElementById("homeBtn")?.addEventListener("click", () => navigate({ view: "home" }));
+
+    const mobileSearchBtn = document.getElementById("mobileSearchToggleBtn");
+    mobileSearchBtn?.addEventListener("click", () => {
+      const shell = document.getElementById("appShell");
+      if (!shell) return;
+      const opened = shell.classList.toggle("mobile-search-open");
+      mobileSearchBtn.setAttribute("aria-expanded", String(opened));
+      if (opened) {
+        setTimeout(() => document.getElementById("searchInput")?.focus(), 40);
+      }
+    });
 
     document.getElementById("exportNotesBtn")?.addEventListener("click", exportBackup);
     document.getElementById("importNotesBtn")?.addEventListener("click", () => {
@@ -943,6 +955,8 @@
         const raw = openCh.dataset.openChapter || openCh.dataset.searchPick;
         const [bookId, chapterId] = raw.split("::");
         if (searchDropdown) searchDropdown.hidden = true;
+        document.getElementById("appShell")?.classList.remove("mobile-search-open");
+        document.getElementById("mobileSearchToggleBtn")?.setAttribute("aria-expanded", "false");
         navigate({ view: "chapter", bookId, chapterId });
         return;
       }

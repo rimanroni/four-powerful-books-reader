@@ -33,6 +33,9 @@
             <span class="brand-sub bn-text">ইংরেজি ও বাংলা পূর্ণাঙ্গ পাঠ্যসহায়িকা</span>
           </span>
         </button>
+        <button class="icon-btn mobile-search-btn" id="mobileSearchToggleBtn" title="Search chapters &amp; concepts" aria-label="Toggle Search" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
       </div>
 
       <div class="topbar-center">
@@ -51,21 +54,21 @@
 
       <div class="topbar-right">
         <!-- Language Mode Switcher -->
-        <div class="segmented" role="group" aria-label="Language Mode">
+        <div class="segmented lang-seg" role="group" aria-label="Language Mode">
           <button class="seg-btn active" data-set-lang="both" title="Side-by-Side English & Bengali">EN + বাংলা</button>
           <button class="seg-btn" data-set-lang="en" title="English Only">English</button>
           <button class="seg-btn bn-text" data-set-lang="bn" title="Bengali Only">বাংলা</button>
         </div>
 
         <!-- Font Size Controls -->
-        <div class="segmented compact" role="group" aria-label="Font Size">
+        <div class="segmented compact font-seg" role="group" aria-label="Font Size">
           <button class="seg-btn" data-set-font="sm" title="Smaller text">A-</button>
           <button class="seg-btn active" data-set-font="md" title="Default text">A</button>
           <button class="seg-btn" data-set-font="lg" title="Larger text">A+</button>
         </div>
 
         <!-- Theme Switcher -->
-        <div class="segmented compact" role="group" aria-label="Reading Theme">
+        <div class="segmented compact theme-seg" role="group" aria-label="Reading Theme">
           <button class="seg-btn active" data-set-theme="paper" title="Paper Light Theme">☀</button>
           <button class="seg-btn" data-set-theme="sepia" title="Warm Sepia Theme">📜</button>
           <button class="seg-btn" data-set-theme="dark" title="Night Dark Theme">☾</button>
@@ -78,6 +81,10 @@
       <!-- Left Sidebar Navigation -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
+          <div class="sidebar-mobile-bar">
+            <span class="sidebar-mobile-title">Chapters &amp; Books / সূচিপত্র</span>
+            <button class="icon-btn" id="sidebarCloseBtn" title="Close Navigation" aria-label="Close Sidebar">✕</button>
+          </div>
           <div class="progress-summary">
             <div class="progress-label-row">
               <span class="progress-title">Mastery Progress / অগ্রগতি</span>
