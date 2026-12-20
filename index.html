@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper" data-lang="both" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1c1a17" />
+  <meta name="description" content="Complete bilingual (English & বাংলা) chapter-by-chapter study guide for Talking with Psychopaths and Savages, The Art of Persuasion, The Laws of Human Nature, and The Courage to Be Disliked." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="4 Books Reader" />
+  <title>4 Most Powerful Books — Complete Bilingual Reader (English &amp; বাংলা)</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="sidebarToggleBtn" title="Toggle Navigation Sidebar" aria-label="Toggle Sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button class="brand-btn" id="homeBtn" title="Library Home">
+          <span class="brand-mark">IV</span>
+          <span class="brand-text">
+            <span class="brand-title">4 Powerful Books</span>
+            <span class="brand-sub bn-text">ইংরেজি ও বাংলা পূর্ণাঙ্গ পাঠ্যসহায়িকা</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search chapters, laws, concepts (English / বাংলা)...  [ / ]"
+            autocomplete="off"
+          />
+          <button class="clear-search-btn" id="clearSearchBtn" hidden aria-label="Clear search">&times;</button>
+          <div class="search-dropdown" id="searchResults" hidden></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Language Mode Switcher -->
+        <div class="segmented" role="group" aria-label="Language Mode">
+          <button class="seg-btn active" data-set-lang="both" title="Side-by-Side English & Bengali">EN + বাংলা</button>
+          <button class="seg-btn" data-set-lang="en" title="English Only">English</button>
+          <button class="seg-btn bn-text" data-set-lang="bn" title="Bengali Only">বাংলা</button>
+        </div>
+
+        <!-- Font Size Controls -->
+        <div class="segmented compact" role="group" aria-label="Font Size">
+          <button class="seg-btn" data-set-font="sm" title="Smaller text">A-</button>
+          <button class="seg-btn active" data-set-font="md" title="Default text">A</button>
+          <button class="seg-btn" data-set-font="lg" title="Larger text">A+</button>
+        </div>
+
+        <!-- Theme Switcher -->
+        <div class="segmented compact" role="group" aria-label="Reading Theme">
+          <button class="seg-btn active" data-set-theme="paper" title="Paper Light Theme">☀</button>
+          <button class="seg-btn" data-set-theme="sepia" title="Warm Sepia Theme">📜</button>
+          <button class="seg-btn" data-set-theme="dark" title="Night Dark Theme">☾</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Body Layout -->
+    <div class="workspace">
+      <!-- Left Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="progress-summary">
+            <div class="progress-label-row">
+              <span class="progress-title">Mastery Progress / অগ্রগতি</span>
+              <span class="progress-pct" id="overallProgressPct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
+            </div>
+            <div class="progress-meta" id="overallProgressMeta">0 / 0 chapters completed</div>
+          </div>
+
+          <div class="sidebar-filters">
+            <button class="chip-btn active" data-nav-filter="all">All</button>
+            <button class="chip-btn" data-nav-filter="bookmarked">★ Saved</button>
+            <button class="chip-btn" data-nav-filter="unread">Unread</button>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav" aria-label="Book Chapters"></nav>
+
+        <div class="sidebar-footer">
+          <button class="utility-btn" id="exportNotesBtn" title="Export your reading progress and personal notes as JSON">
+            ↓ Backup Notes
+          </button>
+          <button class="utility-btn" id="importNotesBtn" title="Restore previously exported progress and notes">
+            ↑ Restore
+          </button>
+          <input type="file" id="importFileInput" accept=".json" hidden />
+        </div>
+      </aside>
+
+      <!-- Mobile Overlay Backdrop -->
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <!-- Main Reading Canvas -->
+      <main class="reader-main" id="readerMain">
+        <div class="reader-scroll" id="readerScroll">
+          <!-- Dynamic Content Rendered Here -->
+          <div id="viewRoot"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reading Progress Top Hairline -->
+  <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Data Scripts (Plain script tags for 100% file:// offline compatibility without CORS issues) -->
+  <script>
+    window.BOOKS_CATALOG = [];
+    window.MASTER_SYNTHESIS = null;
+  </script>
+  <script src="book1_psychopaths.js"></script>
+  <script src="book2_persuasion.js"></script>
+  <script src="book3_human_nature.js"></script>
+  <script src="book4_courage.js"></script>
+  <script src="master_synthesis.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
