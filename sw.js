@@ -1,4 +1,4 @@
-const CACHE_NAME = "four-books-reader-v2";
+const CACHE_NAME = "four-books-reader-v3";
 const ASSETS = [
   "./",
   "./index.html",

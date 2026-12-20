@@ -702,7 +702,7 @@ window.BOOKS_CATALOG.push({
       code: "Law 14",
       titleEn: "Resist the Downward Pull of the Group — The Law of Conformity",
       titleBn: "দলের অন্ধ স্রোতের টান প্রতিহত করুন — অনুকরণপ্রবণতার সূত্র (Law of Conformity)",
-      taglineEn: "Historical Case: China's Cultural Revolution (Gao Jianhua). How crowds lower intelligence and erase individual conscience.",
+      taglineEn: "Historical Case: Gao Yuan (Born Red) & China's Cultural Revolution. How crowds lower intelligence and erase individual conscience.",
       taglineBn: "ঐতিহাসিক উদাহরণ: চীনের সাংস্কৃতিক বিপ্লব। কীভাবে ভিড় ও গোষ্ঠীগত চাপ মানুষের স্বাধীন বুদ্ধি ও বিবেক কেড়ে নেয়।",
       readTimeMin: 8,
       coreThesis: {
